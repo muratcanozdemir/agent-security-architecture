@@ -1,0 +1,18 @@
+# Roadmap
+
+Status: draft. Months count from approval. A phase starts when the previous exit criteria are met, not on a date. Risk IDs refer to the [risk assessment](../risk-assessment/).
+
+| Phase | Months | Delivers | Exit criteria | Risks addressed |
+|---|---|---|---|---|
+| 0. Foundations | 0 to 3 | Accounts and log archive, AWS Config and Prowler baseline, risk register, named owners, retention periods | Owners accept the register; model access decision confirmed ([ADR-001](../01-agent-reference-architecture/adr/001-model-gateway.md)) | R10, R11 |
+| 1. Read-only pilot | 3 to 6 | One non-GxP agent: runtime, identity, gateway, policy in log-only mode then enforced, inventory | Injection and credential theft tests pass; one action reconstructed from logs | T1, T2, T5, T7 |
+| 2. Controlled writes | 6 to 12 | Write actions with human approval (non-GxP), incident playbook, outage exercise, tool review process | Playbook exercised; manual fallback tested; three months of reviewed approvals | T3, T4, T6 |
+| 3. GxP read and draft | 12 to 18 | One validated use case: read and draft only, with the R8 controls | Validation accepted by the quality owner; R8 formally accepted | R8 |
+
+## Decision gates
+- **End of phase 0:** direct Bedrock access, or model calls through AgentCore Gateway.
+- **Each phase:** are Greenlight and IAM agent identity generally available yet (R9)?
+- **Before phase 3:** which Annex 11 and Annex 22 versions apply?
+
+## Not on this roadmap
+Direct agent writes to GxP records, operational technology, instrument networks.
