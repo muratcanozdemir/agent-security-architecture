@@ -14,6 +14,7 @@ Teams want agents that act in internal systems. Without a shared design, each te
 One controlled route: agents run isolated, act with no more than the user's rights, reach tools only through a gateway that enforces policy, and leave a tamper-resistant record. AWS managed services first; open source where there is a clear gap.
 
 ## Top risks
+
 | Risk | Inherent | Target | What it means |
 |---|---|---|---|
 | Wrong agent draft approved into a GxP record | 20 | **12** | Above appetite; GxP use waits for extra controls |
@@ -23,6 +24,7 @@ One controlled route: agents run isolated, act with no more than the user's righ
 Target scores assume controls that are not yet built.
 
 ## Trade-offs
+
 | We choose | We give up |
 |---|---|
 | Managed AWS services | Easy portability |
