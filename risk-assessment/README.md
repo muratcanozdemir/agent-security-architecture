@@ -8,6 +8,7 @@ Status: draft. Fictional company; scores are judgement, not measurement.
 - Supports ISO/IEC 27001 clause 6.1, NIS2 Article 21(2)(a) and Annex 11 section 1.
 
 ## Risk appetite
+
 | Target score | Rule |
 |---|---|
 | 1 to 6 | Owner accepts; review yearly |
