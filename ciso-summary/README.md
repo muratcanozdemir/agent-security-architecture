@@ -15,6 +15,18 @@ One controlled route. Each agent does one job, runs isolated, remembers nothing 
 
 The design follows the AWS Well-Architected Agentic AI Lens. It is a design, not a built system.
 
+## Options considered
+
+| Option | Why or why not |
+|---|---|
+| Let each team build its own | Controls differ and nobody can show who did what |
+| Buy a vendor's agent product | Enforcement, logs and data handling are the vendor's. Worth revisiting for generic office tasks |
+| Do not allow agents | Teams are already asking; unmanaged use is the likely result |
+| One controlled route (proposed) | Costs a platform to build and run |
+
+## How we will know it works
+The first pilot, on purchase order and contract questions, has targets for answer quality, time saved, use and cost, and stops at any unauthorised access. See the [roadmap](../roadmap/).
+
 ## Top risks
 
 | Risk | Inherent | Target | What it means |
@@ -45,7 +57,8 @@ Target scores assume controls that are not yet built.
 Foundations (0 to 3 months), read-only pilot (3 to 6), controlled writes (6 to 12), GxP read and draft (12 to 18). Details are in the [roadmap](../roadmap/) and [risk assessment](../risk-assessment/).
 
 ## What phase 0 settles
-- Cost and staffing. Phase 1 does not start without an estimate you accept.
+- Cost and staffing: model use, platform and security engineering, test sets, the approval page and validation. Phase 1 does not start without an estimate you accept.
+- Works council agreement on logging, where a site has one.
 - The data protection impact assessment for the pilot.
 - Our NIS2 entity status, whether SOX applies to us and whether we reach a KRITIS threshold.
 - Legal's sign-off on the EU AI Act: none of the planned uses is high-risk. Transparency duties apply already, and the design marks AI output to meet them.

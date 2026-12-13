@@ -50,6 +50,7 @@ Services help with evidence. They do not validate a GxP system or make an organi
 | Cryptography | 8.24 | 21(2)(h) | none specific | KMS customer managed keys per data class; write the encryption standard |
 | Training | 6.3 | 21(2)(g) | 2 | Training for users (phase 1) and approvers (phase 2) |
 | Privacy | 5.34 | outside 21(2); see GDPR | none specific | Data protection impact assessment (phase 0) |
+| Employee monitoring (Germany) | 5.31 | outside 21(2) | none specific | Logs record what employees ask and do. Works council agreement under section 87(1) no. 6 of the Works Constitution Act (phase 0); legal confirms scope |
 | Periodic review | Clause 9 | 21(2)(f) | 11 | Annual review of architecture and ADRs |
 
 ## EU AI Act

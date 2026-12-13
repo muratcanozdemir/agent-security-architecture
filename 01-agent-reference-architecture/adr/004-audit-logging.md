@@ -17,7 +17,7 @@ Each record holds: time, agent and release version, user, model and version, too
 | Record | Retention |
 |---|---|
 | Decision and action records | 7 years |
-| Full prompts and responses, stored apart with tighter access | 90 days |
+| Full prompts and responses, including copies in traces and local logs, stored apart with tighter access | 90 days |
 | Anything linked to a GxP record | As long as that record |
 
 Object Lock runs in governance mode during the pilot. It moves to compliance mode when the quality and privacy owners sign the retention table, before any GxP use.
