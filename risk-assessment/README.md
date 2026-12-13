@@ -18,7 +18,7 @@ Status: draft. Fictional company; scores are judgement, not measurement.
 For risks to GxP data integrity, anything above 8 also needs the quality owner's acceptance.
 
 ## Register
-T1 to T8 are the threats in the architecture; R8 to R13 are programme risks.
+T1 to T10 are the threats in the architecture; R8 to R15 are programme risks.
 
 | ID | Risk | Owner | Inherent L x I | Target L x I | Treatment | Next action |
 |---|---|---|---|---|---|---|
@@ -30,12 +30,16 @@ T1 to T8 are the threats in the architecture; R8 to R13 are programme risks.
 | T6 | Gateway or Region outage stops agents | Platform lead | 3 x 3 = 9 | 3 x 2 = 6 | Reduce | Manual process written and tested |
 | T7 | Theft of runtime role credentials | Platform lead | 4 x 5 = 20 | 2 x 4 = 8 | Reduce | Check every role and IMDSv2 before release |
 | T8 | Data leaves through rendered output | Platform lead | 4 x 4 = 16 | 2 x 4 = 8 | Reduce | Rendering test before the pilot |
+| T9 | Forged or altered approval | Platform lead | 3 x 5 = 15 | 2 x 4 = 8 | Reduce | Penetration test of the approval page before the first write |
+| T10 | Harmful release through the pipeline | Platform lead | 3 x 5 = 15 | 2 x 4 = 8 | Reduce | Branch protection and deploy role in place in phase 0 |
 | R8 | Approver accepts a wrong agent draft into a GxP record | Quality owner | 4 x 5 = 20 | 3 x 4 = 12 | Reduce | See below |
 | R9 | A preview service changes or is withdrawn | Platform lead | 4 x 2 = 8 | 4 x 1 = 4 | Accept | Keep previews out of the enforcement path |
 | R10 | Dependence on one cloud provider | CISO | 2 x 4 = 8 | 2 x 4 = 8 | Accept | Write the exit outline |
 | R11 | Regulatory change invalidates the design | Quality owner | 4 x 3 = 12 | 3 x 3 = 9 | Monitor | Remap when Annex 11 and 22 are published |
 | R12 | A loop or misuse runs up model cost | Platform lead | 4 x 3 = 12 | 2 x 2 = 4 | Reduce | Session limits and budget alerts before the pilot |
 | R13 | A prompt or model change degrades behaviour unnoticed | Agent product owner | 4 x 4 = 16 | 2 x 3 = 6 | Reduce | Test set agreed before the pilot |
+| R14 | A pinned model is retired by its provider | Agent product owner | 4 x 3 = 12 | 4 x 1 = 4 | Reduce | Track model lifecycle dates; rerun the gate on the successor before the deadline |
+| R15 | Employee monitoring concerns block or stop the rollout | CISO | 3 x 4 = 12 | 2 x 3 = 6 | Reduce | Works council agreement in phase 0 |
 
 ## Above appetite: R8
 Human approval is the main GxP control, and people approve what looks plausible. Approval alone is not enough.

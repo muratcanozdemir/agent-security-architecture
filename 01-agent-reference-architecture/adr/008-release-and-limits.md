@@ -8,7 +8,17 @@ A changed prompt or model changes behaviour as much as changed code. An agent in
 ## Decision
 **One release.** Prompt, model ID, tool versions, Cedar policies and guardrail version ship together from infrastructure as code, through one pipeline, and roll back together. Nothing is edited in the console.
 
-**The gate.** A release goes out only if it passes the policy tests and, in AgentCore Evaluations, the task test set agreed with a subject matter expert and the injection and data leakage suite. These are starting thresholds, reviewed after the pilot. Model output varies, so each case runs five times.
+**Who can release.** The pipeline is the most powerful identity in the design, so it is protected like production.
+
+- Every change is reviewed by a second person. Security must approve changes to Cedar policies, IAM roles, guardrails, approval workflows and the pipeline itself.
+- The pipeline builds once from the protected main branch, records a digest, and promotes that same build from development to production and GxP.
+- It gets short-lived credentials by federation. No person holds the deploy role or can push to an environment.
+- Dependencies and actions are pinned by digest.
+- Every deployment is logged, and a deployed version that differs from the released one raises an alert.
+
+**Our own code.** The application layer, the response interceptor, the verification function and the approval page hold tokens or enforce controls. They ship through this pipeline and are penetration tested before first use.
+
+**The gate.** A release goes out only if it passes the policy tests and, in AgentCore Evaluations, the task test set agreed with a subject matter expert and the injection and data leakage suite, in every language the users work in, German included. These are starting thresholds, reviewed after the pilot. Model output varies, so each case runs five times.
 
 | Test | Pass |
 |---|---|

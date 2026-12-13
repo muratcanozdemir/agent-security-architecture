@@ -34,6 +34,7 @@ Sources: ISO/IEC 27001:2022 Annex A; Directive (EU) 2022/2555 (NIS2) Article 21(
 | C8 Agent Registry | 5.9, 5.26 | (b), (i) | 11, 13 | Registry records, kill switch drill | Drill not yet run |
 | C9 Release pipeline and evaluations | 8.25, 8.29, 8.32 | (e), (f) | 4, 10, 11 | Pipeline history, evaluation reports | Test sets not written |
 | C10 Output marking | no specific control | outside 21(2) | none specific | Sample outputs, rendering test | Legal sign-off on Article 50(2) |
+| C11 Approval page | 5.3, 8.5, 8.26 | (i) | 12 | Sign-in records, penetration test results | Not designed in detail |
 
 Services help with evidence. They do not validate a GxP system or make an organisation compliant.
 
@@ -49,6 +50,7 @@ Services help with evidence. They do not validate a GxP system or make an organi
 | Cryptography | 8.24 | 21(2)(h) | none specific | KMS customer managed keys per data class; write the encryption standard |
 | Training | 6.3 | 21(2)(g) | 2 | Training for users (phase 1) and approvers (phase 2) |
 | Privacy | 5.34 | outside 21(2); see GDPR | none specific | Data protection impact assessment (phase 0) |
+| Employee monitoring (Germany) | 5.31 | outside 21(2) | none specific | Logs record what employees ask and do. Works council agreement under section 87(1) no. 6 of the Works Constitution Act (phase 0); legal confirms scope |
 | Periodic review | Clause 9 | 21(2)(f) | 11 | Annual review of architecture and ADRs |
 
 ## EU AI Act
@@ -114,11 +116,11 @@ SOX applies if Helix Labs, or its parent, reports to the US SEC. Phase 0 settles
 | IT general control area | Design support | Gap |
 |---|---|---|
 | Access to programs and data | C2, C5, per-agent roles, quarterly review | Evidence of the review not designed |
-| Program changes | C9: model, prompt, tools and policies in one reviewed release | Approval rules for releases not written |
+| Program changes | C9: model, prompt, tools and policies in one reviewed release | Release review rules not yet tested |
 | Operations | C7 logs, approval history, 7-year retention | Log review routine not set |
 | Segregation of duties (process control) | C6: the approver is never the requester | Approver groups not defined |
 
-Agents stay out of systems that feed the financial statements until this is scoped. COSO published guidance on internal control over generative AI in February 2026; use it with the external auditor.
+Until this is scoped, agents do not write to systems that feed the financial statements. The pilot only reads from procurement. COSO published guidance on internal control over generative AI in February 2026; use it with the external auditor.
 
 ## KRITIS (Germany)
 
@@ -148,7 +150,7 @@ The KRITIS-Dachgesetz adds physical resilience duties, which this architecture d
 |---|---|
 | NIS2 status, and under which national law? | Important entity |
 | Which agent uses touch GxP data? | None before phase 3 |
-| Does Helix Labs, or a parent, report to the US SEC? | No; agents stay out of financial systems anyway |
+| Does Helix Labs, or a parent, report to the US SEC? | No; agents do not write to financial systems anyway |
 | German sites, pack and order volumes, research revenue? | Below the KRITIS thresholds |
 | ISO/IEC 42001 certification or alignment? | Alignment |
 

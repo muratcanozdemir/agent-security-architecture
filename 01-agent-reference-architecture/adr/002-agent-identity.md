@@ -17,7 +17,7 @@ The IAM agent and workload identity preview (SPIFFE based) is turned on where of
 - **Pass the user's own token:** the agent gets everything the user can do. Rejected.
 
 ## Consequences
-- The runtime binds each session to its user.
+- Agents run on AgentCore Runtime platform V2 and callers authenticate with their own token, so the runtime [pins each session to its user](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html). Platform V1 does not, and is not used.
 - Approved writes are the exception to delegation: they run after the token may have expired, under the rules in [ADR-003](003-tool-access.md).
 - Actions are attributable and access follows joiner, mover and leaver processes.
 - A system that cannot accept delegated tokens gets an adapter at the tool gateway, or no agent.
