@@ -37,4 +37,6 @@ Target scores assume controls that are not yet built.
 I would start with foundations (0 to 3 months), then a read-only pilot (3 to 6), controlled writes (6 to 12), and GxP read and draft (12 to 18). The details are in the [roadmap](../roadmap/) and [risk assessment](../risk-assessment/).
 
 ## What I don't know yet
-I have not estimated cost or staffing. I also still need to find out our NIS2 entity status and EU AI Act risk class.
+I have not estimated cost or staffing. I also still need to find out our NIS2 entity status, whether SOX applies to us and whether we reach a KRITIS threshold.
+
+On the EU AI Act, my first reading is that none of the planned uses is high-risk, and I would like Legal to confirm it. The transparency duties already apply, and our design does not yet mark AI-generated output. Details are in the [control mapping](../02-control-mapping/).
