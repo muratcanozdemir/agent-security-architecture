@@ -6,12 +6,16 @@ Status: Proposed
 Controls that a workload team can edit are not a boundary. The Well-Architected Framework places account structure and permission guardrails above the workload ([FND02-BP06](https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02-bp06.html)).
 
 ## Decision
-AWS Organizations with these accounts: log archive, security tooling, and agents in three separate accounts for development, production and GxP. Nothing runs in the management account. People sign in through IAM Identity Center, federated with the company identity provider.
+AWS Organizations with these accounts: log archive, security tooling, and a deployment account for the release pipeline, and agents in three separate accounts for development, production and GxP. Nothing runs in the management account. People sign in through IAM Identity Center, federated with the company identity provider.
 
 Organisation policies deny:
 
 - Regions outside the EU, allowing for the EU inference profile destinations and global services.
 - Bedrock API keys.
+- Every `bedrock-mantle` action.
+- Changing model invocation logging, its local bucket or its replication, except by security operations.
+- Answering the write workflow, except by the approval page's role.
+- Changing agents, tools, policies or approval workflows, except by the pipeline's deploy role and, to stop an agent, security operations.
 - Turning off CloudTrail, AWS Config or GuardDuty, or changing the log archive.
 - Lifting a quarantine, except by security operations.
 

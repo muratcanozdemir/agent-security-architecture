@@ -25,12 +25,22 @@ The write tool is a Step Functions workflow that waits for the approver, so the 
 **An approval can outlive the session.** The tool call returns a request ID at once, and the agent does not wait. An unanswered request expires after 24 hours as a refusal. The workflow keeps the exact parameters and performs the write itself, with a role limited to that one operation, not with the user's delegated token. Before writing it checks that:
 
 - the parameters are the ones the approver saw;
+- the target record is still the version the approver saw, and the write is conditional on that version;
 - the requester is still active and still holds the right to make the change;
 - the approver is still in the approver group;
 - the agent is not quarantined;
 - the decision is recorded in the archive ([ADR-004](004-audit-logging.md)).
 
-If any check fails, or cannot run, nothing is written. The application layer shows the requester the outcome under the request ID.
+If any check fails, or cannot run, nothing is written. A system that offers no record version or conditional write gets no write tool. The application layer shows the requester the outcome under the request ID.
+
+**The approval page is part of the control.** It is our code, and whoever controls it can try to approve anything.
+
+- The approver signs in through the identity provider. The page takes their identity from that session, never from the request.
+- Only the page's backend role may answer the write workflow (`states:SendTaskSuccess` and `states:SendTaskFailure`). An organisation policy denies it to everyone else in the agent accounts. The task token never reaches the browser.
+- The backend passes the approver's identity token with the decision, and the workflow verifies it itself.
+- It shows the parameters stored by the workflow, not text written by the agent, and sends back their hash.
+- It cannot be framed, rejects cross-site requests and follows the rendering rules in [ADR-008](008-release-and-limits.md).
+- It ships through the same pipeline and is penetration tested before the first write.
 
 ## Alternatives
 - **AWS Greenlight (preview) and Dogwood:** automated checking of policies, including call order. Worth trying on the non-GxP pilot as a second check. It stays out of the enforcement path until it is generally available. Order that matters today is enforced in the Step Functions workflow.

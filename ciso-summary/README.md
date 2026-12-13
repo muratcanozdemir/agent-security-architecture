@@ -22,6 +22,8 @@ The design follows the AWS Well-Architected Agentic AI Lens. It is a design, not
 | Wrong agent draft approved into a GxP record | 20 | **12** | Above appetite; no GxP use until the extra controls work |
 | Prompt injection steers an agent | 20 | 9 | Cannot be removed, only contained |
 | Theft of runtime credentials | 20 | 8 | A published attack exists; strict roles required |
+| A forged or altered approval | 15 | 8 | The approval page is a control and is tested as one |
+| A harmful release through the pipeline | 15 | 8 | Two-person review; no person can deploy |
 | A change degrades behaviour unnoticed | 16 | 6 | Tests gate every release |
 | Data leaves through a link or image on screen | 16 | 8 | The screen must not load or link untrusted addresses |
 | Sensitive data leaves through a model call | 12 | 8 | Guardrail enforced for the whole organisation |

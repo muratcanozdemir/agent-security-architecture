@@ -34,6 +34,7 @@ Sources: ISO/IEC 27001:2022 Annex A; Directive (EU) 2022/2555 (NIS2) Article 21(
 | C8 Agent Registry | 5.9, 5.26 | (b), (i) | 11, 13 | Registry records, kill switch drill | Drill not yet run |
 | C9 Release pipeline and evaluations | 8.25, 8.29, 8.32 | (e), (f) | 4, 10, 11 | Pipeline history, evaluation reports | Test sets not written |
 | C10 Output marking | no specific control | outside 21(2) | none specific | Sample outputs, rendering test | Legal sign-off on Article 50(2) |
+| C11 Approval page | 5.3, 8.5, 8.26 | (i) | 12 | Sign-in records, penetration test results | Not designed in detail |
 
 Services help with evidence. They do not validate a GxP system or make an organisation compliant.
 
