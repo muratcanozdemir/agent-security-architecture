@@ -6,7 +6,7 @@ Status: Proposed
 Instructions in a system prompt are not an access control. Injected text can override them.
 
 ## Decision
-Agents call internal systems only through AgentCore Gateway, with Policy in AgentCore evaluating Cedar rules. Only registered, version-pinned tools are available. A policy engine checks each call against agent, user, action, data class and environment. Actions that change data or send anything outside need human approval showing the exact parameters. The write tool itself is a Step Functions workflow that waits for the approver, so the agent cannot skip the step.
+Agents call internal systems only through AgentCore Gateway, with Policy in AgentCore evaluating Cedar rules on each call against agent, user, action, data class and environment. Only registered, version-pinned tools are available. Actions that change data or send anything outside need human approval showing the exact parameters. The write tool itself is a Step Functions workflow that waits for the approver, so the agent cannot skip the step.
 
 Policies are drafted and checked with AWS Greenlight (preview) from written procedures and recorded tool calls. A named owner reviews each policy set, runs it in log-only mode, then enforces it. Enforcement stays in the gateway, so agents keep working if Greenlight is unavailable. Greenlight writes Dogwood, which extends Cedar with rules that depend on earlier calls in a session.
 

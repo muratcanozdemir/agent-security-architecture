@@ -2,16 +2,16 @@
 
 Status: draft. Fictional company.
 
-## Decisions needed
-1. Approve phases 0 and 1: foundations and one read-only, non-GxP pilot.
-2. Adopt the rule that agents do not write directly to GxP records.
-3. Name risk owners and agree the risk appetite.
+## What I need from you
+1. Can we go ahead with phases 0 and 1: the foundations and one read-only, non-GxP pilot?
+2. Are you happy to make it a rule that agents do not write directly to GxP records?
+3. Could you help me name risk owners, and agree with me how much risk we accept?
 
 ## Why now
-Teams want agents that act in internal systems. Without a shared design, each team chooses its own access, logging and limits, and we cannot show who did what.
+Teams are asking for agents that act in our internal systems. Without a shared design, each team chooses its own access, logging and limits, and we cannot show who did what.
 
-## Proposal
-One controlled route: agents run isolated, act with no more than the user's rights, reach tools only through a gateway that enforces policy, and leave a tamper-resistant record. AWS managed services first; open source where there is a clear gap.
+## What I propose
+One controlled route: agents run isolated, act with no more than the user's rights, reach tools only through a gateway that enforces policy, and leave a tamper-resistant record. I would use AWS managed services first, and open source where there is a clear gap.
 
 ## Top risks
 
@@ -20,12 +20,13 @@ One controlled route: agents run isolated, act with no more than the user's righ
 | Wrong agent draft approved into a GxP record | 20 | **12** | Above appetite; GxP use waits for extra controls |
 | Prompt injection steers an agent | 20 | 9 | Cannot be removed, only contained |
 | Theft of runtime credentials | 20 | 8 | A published attack exists; strict roles required |
+| Sensitive data leaves through a model call | 12 | 8 | Handled from the pilot: data classes per agent role and guardrails |
 
 Target scores assume controls that are not yet built.
 
 ## Trade-offs
 
-| We choose | We give up |
+| I suggest we choose | We would give up |
 |---|---|
 | Managed AWS services | Easy portability |
 | Human approval for changes | Speed and full automation |
@@ -33,7 +34,7 @@ Target scores assume controls that are not yet built.
 | One enforcement point | Team freedom to wire tools directly |
 
 ## Plan
-Foundations (0 to 3 months), read-only pilot (3 to 6), controlled writes (6 to 12), GxP read and draft (12 to 18). Details in the [roadmap](../roadmap/) and [risk assessment](../risk-assessment/).
+I would start with foundations (0 to 3 months), then a read-only pilot (3 to 6), controlled writes (6 to 12), and GxP read and draft (12 to 18). The details are in the [roadmap](../roadmap/) and [risk assessment](../risk-assessment/).
 
-## Not yet known
-Cost and staffing are not estimated. NIS2 entity status and EU AI Act risk class are open.
+## What I don't know yet
+I have not estimated cost or staffing. I also still need to find out our NIS2 entity status and EU AI Act risk class.

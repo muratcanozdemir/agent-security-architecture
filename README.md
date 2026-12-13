@@ -8,5 +8,5 @@ Start with the [CISO summary](ciso-summary/).
 
 1. [Reference architecture: AI agents in a regulated lab company](01-agent-reference-architecture/)
 2. [Control mapping: ISO/IEC 27001, NIS2, EU GMP Annex 11](02-control-mapping/)
-- [Risk assessment](risk-assessment/)
-- [Roadmap](roadmap/)
+3. [Risk assessment](risk-assessment/)
+4. [Roadmap](roadmap/)
