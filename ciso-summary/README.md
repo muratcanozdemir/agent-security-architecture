@@ -23,6 +23,7 @@ The design follows the AWS Well-Architected Agentic AI Lens. It is a design, not
 | Prompt injection steers an agent | 20 | 9 | Cannot be removed, only contained |
 | Theft of runtime credentials | 20 | 8 | A published attack exists; strict roles required |
 | A change degrades behaviour unnoticed | 16 | 6 | Tests gate every release |
+| Data leaves through a link or image on screen | 16 | 8 | The screen must not load or link untrusted addresses |
 | Sensitive data leaves through a model call | 12 | 8 | Guardrail enforced for the whole organisation |
 
 Target scores assume controls that are not yet built.
@@ -43,6 +44,7 @@ Foundations (0 to 3 months), read-only pilot (3 to 6), controlled writes (6 to 1
 
 ## What phase 0 settles
 - Cost and staffing. Phase 1 does not start without an estimate you accept.
+- The data protection impact assessment for the pilot.
 - Our NIS2 entity status, whether SOX applies to us and whether we reach a KRITIS threshold.
 - Legal's sign-off on the EU AI Act: none of the planned uses is high-risk. Transparency duties apply already, and the design marks AI output to meet them.
 

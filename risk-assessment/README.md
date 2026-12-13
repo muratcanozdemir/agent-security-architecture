@@ -18,7 +18,7 @@ Status: draft. Fictional company; scores are judgement, not measurement.
 For risks to GxP data integrity, anything above 8 also needs the quality owner's acceptance.
 
 ## Register
-T1 to T7 are the threats in the architecture; R8 to R13 are programme risks.
+T1 to T8 are the threats in the architecture; R8 to R13 are programme risks.
 
 | ID | Risk | Owner | Inherent L x I | Target L x I | Treatment | Next action |
 |---|---|---|---|---|---|---|
@@ -29,6 +29,7 @@ T1 to T7 are the threats in the architecture; R8 to R13 are programme risks.
 | T5 | Action cannot be reconstructed | Security operations lead | 3 x 4 = 12 | 2 x 3 = 6 | Reduce | Reconstruction drill from logs |
 | T6 | Gateway or Region outage stops agents | Platform lead | 3 x 3 = 9 | 3 x 2 = 6 | Reduce | Manual process written and tested |
 | T7 | Theft of runtime role credentials | Platform lead | 4 x 5 = 20 | 2 x 4 = 8 | Reduce | Check every role and IMDSv2 before release |
+| T8 | Data leaves through rendered output | Platform lead | 4 x 4 = 16 | 2 x 4 = 8 | Reduce | Rendering test before the pilot |
 | R8 | Approver accepts a wrong agent draft into a GxP record | Quality owner | 4 x 5 = 20 | 3 x 4 = 12 | Reduce | See below |
 | R9 | A preview service changes or is withdrawn | Platform lead | 4 x 2 = 8 | 4 x 1 = 4 | Accept | Keep previews out of the enforcement path |
 | R10 | Dependence on one cloud provider | CISO | 2 x 4 = 8 | 2 x 4 = 8 | Accept | Write the exit outline |

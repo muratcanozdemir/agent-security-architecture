@@ -29,11 +29,11 @@ Sources: ISO/IEC 27001:2022 Annex A; Directive (EU) 2022/2555 (NIS2) Article 21(
 | C3 Bedrock, Guardrails, IAM | 5.14, 5.23, 8.12 | (d), (e) | 3 | Organisation policy, guardrail versions, Artifact reports | Model provider terms not assessed |
 | C4 AgentCore Gateway and interceptor | 5.9, 8.9, 8.32 | (e), (i) | 4, 10 | Infrastructure code, change records, blocked results | Validation approach missing |
 | C5 Policy in AgentCore | 5.15, 8.3 | (i) | 12 | Versioned Cedar, review and test records | Policy tests not written |
-| C6 Step Functions approval | 5.3 | (i) | 2 | Execution history, training records | Non-GxP only; GxP signature stays in the validated system (§14) |
+| C6 Step Functions approval | 5.3 | (i) | 2 | Execution history, decision records, training records | Non-GxP only; GxP signature stays in the validated system (§14) |
 | C7 CloudTrail, traces, S3 Object Lock | 5.28, 5.33, 8.15, 8.16 | (b), (f) | 9 | Object Lock settings, log samples, alarms | Log review routine not set |
-| C8 Agent Registry | 5.9, 5.26 | (b), (i) | 11, 13 | Registry records, quarantine drill | Drill not yet run |
+| C8 Agent Registry | 5.9, 5.26 | (b), (i) | 11, 13 | Registry records, kill switch drill | Drill not yet run |
 | C9 Release pipeline and evaluations | 8.25, 8.29, 8.32 | (e), (f) | 4, 10, 11 | Pipeline history, evaluation reports | Test sets not written |
-| C10 Output marking | no specific control | outside 21(2) | none specific | Sample outputs | Legal sign-off on Article 50(2) |
+| C10 Output marking | no specific control | outside 21(2) | none specific | Sample outputs, rendering test | Legal sign-off on Article 50(2) |
 
 Services help with evidence. They do not validate a GxP system or make an organisation compliant.
 
@@ -42,13 +42,13 @@ Services help with evidence. They do not validate a GxP system or make an organi
 | Topic | ISO 27001 | NIS2 | Annex 11 | Next step |
 |---|---|---|---|---|
 | Risk assessment | Clause 6.1 | 21(2)(a) | 1 | Done in draft: [risk assessment](../risk-assessment/); owners must accept it |
-| Incident response and reporting | 5.24, 5.26 | 21(2)(b), 23 | 13 | Agent playbook (phase 2) with the quarantine runbook, GuardDuty and Security Hub alerts; NIS2 24 h early warning, 72 h notification, final report in one month |
+| Incident response and reporting | 5.24, 5.26 | 21(2)(b), 23 | 13 | Agent playbook (phase 1, exercised in phase 2) with the kill switch runbook, GuardDuty and Security Hub alerts; NIS2 24 h early warning, 72 h notification, final report in one month |
 | Continuity and backup | 5.30, 8.13, 8.14 | 21(2)(c) | 16 | Fall back to the manual process; test it; back up tool and approval configuration |
 | Supplier security | 5.19 to 5.22 | 21(2)(d) | 3 | AWS Artifact for AWS; assess other tool and model providers |
 | Vulnerability handling | 8.8 | 21(2)(e) | none specific | Amazon Inspector for images and dependencies; fix critical findings in 7 days, high in 30 |
 | Cryptography | 8.24 | 21(2)(h) | none specific | KMS customer managed keys per data class; write the encryption standard |
-| Training | 6.3 | 21(2)(g) | 2 | Training for users and approvers |
-| Privacy | 5.34 | outside 21(2); see GDPR | none specific | Data protection impact assessment |
+| Training | 6.3 | 21(2)(g) | 2 | Training for users (phase 1) and approvers (phase 2) |
+| Privacy | 5.34 | outside 21(2); see GDPR | none specific | Data protection impact assessment (phase 0) |
 | Periodic review | Clause 9 | 21(2)(f) | 11 | Annual review of architecture and ADRs |
 
 ## EU AI Act
@@ -137,7 +137,7 @@ If Helix Labs operates a critical facility and agents run on IT that matters to 
 |---|---|---|
 | Risk management measures (§30) | The NIS2 column above | Same gaps |
 | Stricter measures and attack detection (§31) | C7 logs; GuardDuty and Security Hub in every account | No continuous attack detection designed for the whole facility |
-| Reporting (§32): 24 hours, 72 hours, one month | Incident playbook (roadmap phase 2) | Reporting must also name the facility and service |
+| Reporting (§32): 24 hours, 72 hours, one month | Incident playbook (roadmap phase 1) | Reporting must also name the facility and service |
 | Proof to the BSI every three years (§39) | Evidence sources above | Audit not planned |
 
 The KRITIS-Dachgesetz adds physical resilience duties, which this architecture does not cover. Being below the thresholds does not remove NIS2 duties under the BSIG.
