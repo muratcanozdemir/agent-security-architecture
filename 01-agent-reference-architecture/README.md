@@ -28,7 +28,7 @@ flowchart TB
   U[User] --> IdP[Identity provider]
   U --> M[C10 application layer: marks AI output]
   M <--> R
-  subgraph Z1[Agent zone: untrusted]
+  subgraph Z1["Agent zone: untrusted#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;"]
     R[C1 AgentCore Runtime]
   end
   subgraph Z2[Control zone]
