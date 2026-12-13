@@ -6,17 +6,18 @@ Status: Proposed
 A shared service account hides who asked for an action and usually has more rights than any user.
 
 ## Decision
-Each agent has a workload identity. For each task it receives a short-lived, narrowly scoped token naming both agent and user (OAuth 2.0 token exchange, RFC 8693, through AgentCore Identity). Effective rights are the overlap of the agent's and the user's rights.
+Each agent has its own workload identity. For each task it receives a short-lived, narrowly scoped token naming both agent and user (OAuth 2.0 token exchange, RFC 8693, through AgentCore Identity). Effective rights are the overlap of the agent's and the user's rights. An agent never assumes a human's role.
 
-For calls to AWS services, each runtime and gateway also gets an IAM agent and workload identity (preview, SPIFFE based). Resource policies and Cedar rules can then name one agent even when roles are shared, and CloudTrail records it. This identifies the agent; the on-behalf-of token still carries the user.
+Every agent role has a permissions boundary and is reviewed quarterly with IAM Access Analyzer. Human review cycles are too slow for permissions that change with every new tool.
+
+The IAM agent and workload identity preview (SPIFFE based) is turned on where offered, so CloudTrail names the agent. No control depends on it.
 
 ## Alternatives
-- **Service account per agent:** simple, but loses the user and over-grants.
-- **Pass the user's own token:** keeps the user, but the agent gets everything the user can do.
+- **Service account per agent:** loses the user and over-grants. Rejected.
+- **Pass the user's own token:** the agent gets everything the user can do. Rejected.
 
 ## Consequences
-- IAM agent identity is a preview: roles stay least-privilege and separate per agent, so nothing depends on it alone.
-- The runtime must bind each session to its user.
+- The runtime binds each session to its user.
 - Actions are attributable and access follows joiner, mover and leaver processes.
-- Target systems must accept delegated tokens; older ones need an adapter at the tool gateway.
-- Unattended agents need a named human owner in place of a requesting user.
+- A system that cannot accept delegated tokens gets an adapter at the tool gateway, or no agent.
+- There are no unattended agents in this roadmap.

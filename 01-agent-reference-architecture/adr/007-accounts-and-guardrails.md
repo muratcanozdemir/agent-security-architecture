@@ -1,0 +1,26 @@
+# ADR-007: Separate accounts, with guardrails set above the workload
+
+Status: Proposed
+
+## Context
+Controls that a workload team can edit are not a boundary. The Well-Architected Framework places account structure and permission guardrails above the workload ([FND02-BP06](https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02-bp06.html)).
+
+## Decision
+AWS Organizations with these accounts: log archive, security tooling, and agents in three separate accounts for development, production and GxP. Nothing runs in the management account. People sign in through IAM Identity Center, federated with the company identity provider.
+
+Organisation policies deny:
+- Regions outside the EU, allowing for the EU inference profile destinations and global services.
+- Bedrock API keys.
+- Turning off CloudTrail, AWS Config or GuardDuty, or changing the log archive.
+- Lifting a quarantine, except by security operations.
+
+GuardDuty, Security Hub and AWS Config run in every account and report to security tooling. KMS customer managed keys are separate per data class.
+
+## Alternatives
+- **One account with tags and IAM:** one policy mistake crosses every environment. Rejected.
+- **GxP and non-GxP together:** every non-GxP change would fall under validation. Rejected.
+
+## Consequences
+- More accounts to set up, all from code.
+- A policy mistake at organisation level affects everyone, so changes are tested on the development account first.
+- This is phase 0, before the first agent.

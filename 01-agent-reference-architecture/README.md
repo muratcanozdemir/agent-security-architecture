@@ -9,29 +9,35 @@ Helix Labs is a fictional, mid-sized life sciences company. Teams want AI agents
 - Every agent action can be traced to an agent, a user and a decision.
 - An agent never has more access than the user it acts for.
 - A compromised prompt, document or tool cannot reach data or actions outside the task.
-- Models can be replaced without redesigning the controls.
+- No agent, prompt, model or policy change reaches users without passing its evaluations.
+- Every agent can be stopped in one action.
 
 ## Out of scope
-Model training, model quality evaluation, physical security, instrument networks.
+Model training, physical security, instrument networks, multi-agent systems.
+
+## Position
+
+One agent does one job. A person approves every change. Controls sit outside the agent. Agents keep no memory between tasks. In the terms of the [Agentic AI Security Scoping Matrix](https://aws.amazon.com/blogs/security/the-agentic-ai-security-scoping-matrix-a-framework-for-securing-autonomous-ai-systems/), this is Scope 2, prescribed agency, and it stays there for this roadmap.
 
 ## Architecture
 
-AWS managed services first, in `eu-central-1`; see [ADR-006](adr/006-managed-first.md).
+AWS managed services first, in `eu-central-1`; see [ADR-006](adr/006-managed-first.md). Accounts and organisation guardrails are in [ADR-007](adr/007-accounts-and-guardrails.md).
 
 ```mermaid
 flowchart LR
   U[User] --> IdP[Identity provider]
-  U --> R
+  U --> M[C10 application layer: marks AI output]
+  M <--> R
   subgraph Z1[Agent zone: untrusted]
     R[C1 AgentCore Runtime]
   end
   subgraph Z2[Control zone]
     MG[C3 Bedrock and Guardrails]
-    TG[C4 AgentCore Gateway]
+    TG[C4 AgentCore Gateway and response interceptor]
     PE[C5 AgentCore Policy]
     AP[C6 Step Functions approval]
     AR[C8 Agent Registry]
-    GL[AWS Greenlight preview: drafts and verifies policy]
+    CI[C9 Release pipeline and AgentCore Evaluations]
   end
   subgraph Z3[Data zone]
     S[Business and lab systems]
@@ -41,8 +47,9 @@ flowchart LR
   R -- VPC endpoint --> MG
   R --> TG
   AR -. inventory, quarantine .-> R
+  CI -. deploys .-> R
+  CI -. deploys reviewed Cedar .-> PE
   TG --> PE
-  GL -. approved policies .-> PE
   TG -- reads --> S
   TG -- writes --> AP --> S
   TG -- read, draft only --> G
@@ -53,14 +60,16 @@ flowchart LR
 
 | ID | Component | AWS service | Decision |
 |----|-----------|-------------|----------|
-| C1 | Agent runtime sandbox | Bedrock AgentCore Runtime (one microVM per session), VPC mode | [ADR-005](adr/005-isolation-and-gxp.md) |
-| C2 | Identity | AgentCore Identity with on-behalf-of token exchange; IAM agent and workload identity (preview) | [ADR-002](adr/002-agent-identity.md) |
-| C3 | Model access | Amazon Bedrock, Bedrock Guardrails, IAM, VPC endpoint | [ADR-001](adr/001-model-gateway.md) |
-| C4 | Tool gateway | AgentCore Gateway | [ADR-003](adr/003-tool-access.md) |
-| C5 | Policy engine | Policy in AgentCore; AWS Greenlight (preview) to draft and verify policies | [ADR-003](adr/003-tool-access.md) |
+| C1 | Agent runtime sandbox | Bedrock AgentCore Runtime (one microVM per session), VPC mode, no internet egress | [ADR-005](adr/005-isolation-and-gxp.md) |
+| C2 | Identity | AgentCore Identity with on-behalf-of token exchange | [ADR-002](adr/002-agent-identity.md) |
+| C3 | Model access | Amazon Bedrock, organisation-enforced Bedrock Guardrails, IAM, VPC endpoint | [ADR-001](adr/001-model-gateway.md) |
+| C4 | Tool gateway | AgentCore Gateway, with a response interceptor that screens tool results | [ADR-003](adr/003-tool-access.md) |
+| C5 | Policy engine | Policy in AgentCore, Cedar in version control | [ADR-003](adr/003-tool-access.md) |
 | C6 | Human approval | AWS Step Functions task token, behind a gateway target | [ADR-003](adr/003-tool-access.md) |
-| C7 | Audit log | CloudTrail, Bedrock invocation logs, CloudWatch, S3 Object Lock in a separate account | [ADR-004](adr/004-audit-logging.md) |
+| C7 | Audit log and traces | CloudTrail, Bedrock invocation logs, AgentCore Observability, S3 Object Lock in a separate account | [ADR-004](adr/004-audit-logging.md) |
 | C8 | Inventory and quarantine | AWS Agent Registry | [ADR-005](adr/005-isolation-and-gxp.md) |
+| C9 | Release pipeline and evaluations | Infrastructure as code, AgentCore Evaluations | [ADR-008](adr/008-release-and-limits.md) |
+| C10 | AI output marking | Provenance fields stamped outside the agent on every answer and draft | [ADR-008](adr/008-release-and-limits.md) |
 
 ## Trust assumptions
 The agent runtime is untrusted. Model output and retrieved content are untrusted input. Controls sit outside the agent, where a prompt cannot change them.
@@ -72,10 +81,33 @@ The agent runtime is untrusted. Model output and retrieved content are untrusted
 | T1 | Prompt injection in a retrieved document | C1, C4, C5, C6 | Misleading text can still mislead the user |
 | T2 | Agent exceeds the user's rights | C2, C5 | Over-broad user rights carry over |
 | T3 | Data leaves through a model call | C3 | Classification errors |
-| T4 | Malicious or changed tool | C4 | A trusted tool compromised upstream |
+| T4 | Malicious or changed tool | C4, C9 | A trusted tool compromised upstream |
 | T5 | Action cannot be reconstructed | C7 | Model behaviour is not reproducible |
-| T6 | Gateway outage stops all agents | Regional managed services, manual fallback | Reduced service during failover |
-| T7 | A prompt makes a tool fetch the runtime's role credentials ([AgentCorruption](https://labs.zenity.io/post/agentcorruption-how-a-single-prompt-collapsed-the-entire-cloud-security-model), October 2026) | Custom least-privilege role per agent, IMDSv2, C1 egress limits | Whatever that one role can reach |
+| T6 | Gateway or Region outage stops agents | Multi-AZ managed services, manual process | Agents are unavailable until the Region recovers |
+| T7 | A prompt makes a tool fetch the runtime's role credentials ([AgentCorruption](https://labs.zenity.io/post/agentcorruption-how-a-single-prompt-collapsed-the-entire-cloud-security-model), October 2026) | Custom least-privilege role per agent with a permissions boundary, IMDSv2, no internet egress | Whatever that one role can reach |
+
+## Well-Architected position
+
+Mapped to selected best practices of the [Agentic AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentic-ai-lens.html). This is design intent, not a full lens review: nothing is built.
+
+| Pillar | What the design does | Best practices |
+|---|---|---|
+| Operational excellence | One pipeline, one versioned release, evaluations as the gate, end-to-end traces | AGENTOPS02-BP03, AGENTOPS03-BP02, AGENTOPS05-BP01, AGENTOPS06-BP01 |
+| Security | Separate agent identities, deny-by-default tool calls, screened inputs, containment | AGENTSEC02-BP01, AGENTSEC03-BP02, AGENTSEC07-BP04, AGENTSEC08-BP01 |
+| Reliability | Narrow agents, tiered oversight, idempotent writes, manual fallback | AGENTREL02-BP01, AGENTREL02-BP05, AGENTREL06-BP02, AGENTREL06-BP04 |
+| Performance efficiency | Smallest model that passes the evaluations | AGENTPERF02-BP02 |
+| Cost optimisation | Hard session limits, cost attributed per agent, anomaly alerts | AGENTCOST05-BP01, AGENTCOST07-BP01, AGENTCOST07-BP02 |
+| Sustainability | Unused agents are retired | AGENTSUS03-BP04 |
+
+### What this design refuses
+
+| Refused | Reason |
+|---|---|
+| Long-term agent memory | It is a write path from untrusted content into future tasks |
+| Multi-agent orchestration | Each hop adds a trust boundary that nobody here needs yet |
+| A second Region for agents | Agents assist a process that already works by hand |
+| A preview service in the enforcement path | A control that can be withdrawn is not a control |
+| Direct agent writes to GxP records | Non-deterministic behaviour is not something we can validate |
 
 ## Further reading
 - [OWASP Securing Agentic Applications v2](https://genai.owasp.org/resource/securing-agentic-applications-v2/) (November 2026)
