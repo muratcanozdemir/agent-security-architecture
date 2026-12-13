@@ -34,13 +34,13 @@ The first pilot, on purchase order and contract questions, has targets for answe
 | Wrong agent draft approved into a GxP record | 20 | **12** | Above appetite; no GxP use until the extra controls work |
 | Prompt injection steers an agent | 20 | 9 | Cannot be removed, only contained |
 | Theft of runtime credentials | 20 | 8 | A published attack exists; strict roles required |
-| A forged or altered approval | 15 | 8 | The approval page is a control and is tested as one |
-| A harmful release through the pipeline | 15 | 8 | Two-person review; no person can deploy |
 | A change degrades behaviour unnoticed | 16 | 6 | Tests gate every release |
 | Data leaves through a link or image on screen | 16 | 8 | The screen must not load or link untrusted addresses |
+| A forged or altered approval | 15 | 8 | The approval page is a control and is tested as one |
+| A harmful release through the pipeline | 15 | 8 | Two-person review; no person can deploy |
 | Sensitive data leaves through a model call | 12 | 8 | Guardrail enforced for the whole organisation |
 
-Target scores assume controls that are not yet built.
+Target scores assume controls that are not yet built. Some rest on [assumptions still to be tested](../01-agent-reference-architecture/#not-yet-proven).
 
 ## Trade-offs
 

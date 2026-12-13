@@ -10,7 +10,7 @@ Agents call internal systems only through AgentCore Gateway. Only registered, ve
 
 The gateway authorises each call with the delegated token from [ADR-002](002-agent-identity.md). Policy in AgentCore evaluates Cedar rules on [what that request carries](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-authorization-flow.html): the user from the token subject, the agent from a token claim, the tool and its arguments. Environment is fixed by which gateway it is. Data class is assigned to each tool when it is registered and written into the policies; nothing classifies content at call time. Every rule checks that a claim exists before reading it, because a rule that errors is skipped, including a `forbid`.
 
-**No shortcut around the user.** A system holding business data is called with the user's delegated token, not with the gateway's execution role, which would give every user the same access. Systems and adapters accept calls only from the gateway or the approval workflow.
+**No shortcut around the user.** A system holding business data is called with the user's delegated token, through the gateway's on-behalf-of exchange, not with the gateway's execution role, which would give every user the same access. Systems and adapters accept calls only from the gateway or the approval workflow.
 
 **Policies are code.** Cedar lives in version control. The agent's product owner writes it, security approves it, the pipeline tests it and deploys it: log-only first, then enforce.
 
@@ -32,7 +32,7 @@ The write tool is a Step Functions workflow that waits for the approver, so the 
 - the target record is still the version the approver saw, and the write is conditional on that version;
 - the requester is still active and still holds the right to make the change;
 - the approver is still in the approver group and holds the right to approve it;
-- the agent is not quarantined;
+- the kill switch has not stopped the agent ([ADR-005](005-isolation-and-gxp.md));
 - the decision is recorded in the archive ([ADR-004](004-audit-logging.md)).
 
 Each write operation names how the target system answers the two rights questions without a user token. If it cannot, there is no write tool.

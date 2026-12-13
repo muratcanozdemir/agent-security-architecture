@@ -116,11 +116,11 @@ SOX applies if Helix Labs, or its parent, reports to the US SEC. Phase 0 settles
 | IT general control area | Design support | Gap |
 |---|---|---|
 | Access to programs and data | C2, C5, per-agent roles, quarterly review | Evidence of the review not designed |
-| Program changes | C9: model, prompt, tools and policies in one reviewed release | Approval rules for releases not written |
+| Program changes | C9: model, prompt, tools and policies in one reviewed release | Release review rules not yet tested |
 | Operations | C7 logs, approval history, 7-year retention | Log review routine not set |
 | Segregation of duties (process control) | C6: the approver is never the requester | Approver groups not defined |
 
-Agents stay out of systems that feed the financial statements until this is scoped. COSO published guidance on internal control over generative AI in February 2026; use it with the external auditor.
+Until this is scoped, agents do not write to systems that feed the financial statements. The pilot only reads from procurement. COSO published guidance on internal control over generative AI in February 2026; use it with the external auditor.
 
 ## KRITIS (Germany)
 
@@ -150,7 +150,7 @@ The KRITIS-Dachgesetz adds physical resilience duties, which this architecture d
 |---|---|
 | NIS2 status, and under which national law? | Important entity |
 | Which agent uses touch GxP data? | None before phase 3 |
-| Does Helix Labs, or a parent, report to the US SEC? | No; agents stay out of financial systems anyway |
+| Does Helix Labs, or a parent, report to the US SEC? | No; agents do not write to financial systems anyway |
 | German sites, pack and order volumes, research revenue? | Below the KRITIS thresholds |
 | ISO/IEC 42001 certification or alignment? | Alignment |
 

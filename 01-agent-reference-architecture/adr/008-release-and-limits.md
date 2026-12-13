@@ -16,6 +16,8 @@ A changed prompt or model changes behaviour as much as changed code. An agent in
 - Dependencies and actions are pinned by digest.
 - Every deployment is logged, and a deployed version that differs from the released one raises an alert.
 
+**Our own code.** The application layer, the response interceptor, the verification function and the approval page hold tokens or enforce controls. They ship through this pipeline and are penetration tested before first use.
+
 **The gate.** A release goes out only if it passes the policy tests and, in AgentCore Evaluations, the task test set agreed with a subject matter expert and the injection and data leakage suite, in every language the users work in, German included. These are starting thresholds, reviewed after the pilot. Model output varies, so each case runs five times.
 
 | Test | Pass |

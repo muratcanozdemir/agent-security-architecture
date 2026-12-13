@@ -94,6 +94,19 @@ The agent runtime is untrusted. Model output and retrieved content are untrusted
 | T9 | A forged or altered approval through a compromised approval page | C6, C11 | A compromised page can show one thing and submit another for a signed-in approver |
 | T10 | A compromised pipeline or insider releases a harmful prompt, tool or policy | C9, organisation policies | Two colluding people, or a compromised CI platform |
 
+## Not yet proven
+
+The design relies on these. Each is tested before anything depends on it, and a failed test changes the design.
+
+| Assumption | Test | Phase |
+|---|---|---|
+| The identity provider and each target system support on-behalf-of token exchange | Exchange a token and call the system as a user with limited rights | 0 |
+| Registry auto-detection and quarantine are generally available in `eu-central-1` | Check, then quarantine a test agent. If not, the kill switch runs without step 4 | 0 |
+| Invocation logs replicate completely into the locked archive | Compare calls made with records archived | 1 |
+| The response interceptor screens large results fast enough | Load test with the pilot's largest documents | 1 |
+| Guardrails catch prompt attacks in German well enough | German injection suite in the release gate | 1 |
+| A kill switch stops token use as well as role use | Drill with a token issued just before the stop | 1 |
+
 ## Well-Architected position
 
 Mapped to selected best practices of the [Agentic AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentic-ai-lens.html). This is design intent, not a full lens review: nothing is built.

@@ -11,7 +11,7 @@ Status: draft. Months count from approval. A phase starts when the previous exit
 
 ## The pilot
 
-Proposed use case: answering questions about purchase orders and supplier contracts, read-only, from the procurement system. It is useful daily, holds no GxP records and can be checked against the source. The business owner confirms it in phase 0 or picks another with the same properties.
+Proposed use case: answering questions about purchase orders and supplier contracts, read-only, from the procurement system. It is useful daily, holds no GxP records and can be checked against the source. Supplier contracts are written outside the company, so the injection controls get a real test. Phase 0 confirms that the procurement system accepts delegated tokens. The business owner confirms the use case or picks another with the same properties.
 
 Starting targets after three months of use, agreed with the business owner before the pilot:
 

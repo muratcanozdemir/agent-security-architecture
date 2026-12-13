@@ -24,7 +24,7 @@ Instance metadata requires IMDSv2. Every agent is recorded in AWS Agent Registry
 3. stops its pending approvals, so nothing it asked for can still be written;
 4. quarantines it in Agent Registry, which [stops sessions and blocks new ones](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html).
 
-Quarantine is asynchronous and can take more than 5 minutes, so it comes last. The drill measures the time until the agent can do nothing.
+Steps 1 to 3 do not depend on the registry. Quarantine is asynchronous and can take more than 5 minutes, so it comes last. The drill measures the time until the agent can do nothing.
 
 ## Alternatives
 - **Long-running shared runtime:** state and compromise carry between tasks. Rejected.
