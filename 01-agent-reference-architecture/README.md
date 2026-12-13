@@ -24,7 +24,7 @@ One agent does one job. A person approves every change. Controls sit outside the
 AWS managed services first, in `eu-central-1`; see [ADR-006](adr/006-managed-first.md). Accounts and organisation guardrails are in [ADR-007](adr/007-accounts-and-guardrails.md).
 
 ```mermaid
-flowchart LR
+flowchart TB
   U[User] --> IdP[Identity provider]
   U --> M[C10 application layer: marks AI output]
   M <--> R
