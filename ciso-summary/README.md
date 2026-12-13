@@ -3,40 +3,47 @@
 Status: draft. Fictional company.
 
 ## What I need from you
-1. Can we go ahead with phases 0 and 1: the foundations and one read-only, non-GxP pilot?
-2. Are you happy to make it a rule that agents do not write directly to GxP records?
-3. Could you help me name risk owners, and agree with me how much risk we accept?
+1. Approve phases 0 and 1: the foundations and one read-only, non-GxP pilot.
+2. Make it a rule that agents do not write directly to GxP records.
+3. Name the risk owners and agree the risk appetite.
 
 ## Why now
 Teams are asking for agents that act in our internal systems. Without a shared design, each team chooses its own access, logging and limits, and we cannot show who did what.
 
 ## What I propose
-One controlled route: agents run isolated, act with no more than the user's rights, reach tools only through a gateway that enforces policy, and leave a tamper-resistant record. I would use AWS managed services first, and open source where there is a clear gap.
+One controlled route. Each agent does one job, runs isolated, remembers nothing between tasks and acts with no more than the user's rights. It reaches tools only through a gateway that enforces policy. A person approves every change. Every action leaves a tamper-resistant record, and we can stop any agent in one step. No change ships without passing its tests.
+
+The design follows the AWS Well-Architected Agentic AI Lens. It is a design, not a built system.
 
 ## Top risks
 
 | Risk | Inherent | Target | What it means |
 |---|---|---|---|
-| Wrong agent draft approved into a GxP record | 20 | **12** | Above appetite; GxP use waits for extra controls |
+| Wrong agent draft approved into a GxP record | 20 | **12** | Above appetite; no GxP use until the extra controls work |
 | Prompt injection steers an agent | 20 | 9 | Cannot be removed, only contained |
 | Theft of runtime credentials | 20 | 8 | A published attack exists; strict roles required |
-| Sensitive data leaves through a model call | 12 | 8 | Handled from the pilot: data classes per agent role and guardrails |
+| A change degrades behaviour unnoticed | 16 | 6 | Tests gate every release |
+| Sensitive data leaves through a model call | 12 | 8 | Guardrail enforced for the whole organisation |
 
 Target scores assume controls that are not yet built.
 
 ## Trade-offs
 
-| I suggest we choose | We would give up |
+| We choose | We give up |
 |---|---|
 | Managed AWS services | Easy portability |
 | Human approval for changes | Speed and full automation |
 | No direct GxP writes | The largest efficiency gain, for now |
 | One enforcement point | Team freedom to wire tools directly |
+| No agent memory | Convenience for users |
+| One Region | Agents during a Region outage; people do the work by hand |
 
 ## Plan
-I would start with foundations (0 to 3 months), then a read-only pilot (3 to 6), controlled writes (6 to 12), and GxP read and draft (12 to 18). The details are in the [roadmap](../roadmap/) and [risk assessment](../risk-assessment/).
+Foundations (0 to 3 months), read-only pilot (3 to 6), controlled writes (6 to 12), GxP read and draft (12 to 18). Details are in the [roadmap](../roadmap/) and [risk assessment](../risk-assessment/).
 
-## What I don't know yet
-I have not estimated cost or staffing. I also still need to find out our NIS2 entity status, whether SOX applies to us and whether we reach a KRITIS threshold.
+## What phase 0 settles
+- Cost and staffing. Phase 1 does not start without an estimate you accept.
+- Our NIS2 entity status, whether SOX applies to us and whether we reach a KRITIS threshold.
+- Legal's sign-off on the EU AI Act: none of the planned uses is high-risk. Transparency duties apply already, and the design marks AI output to meet them.
 
-On the EU AI Act, my first reading is that none of the planned uses is high-risk, and I would like Legal to confirm it. The transparency duties already apply, and our design does not yet mark AI-generated output. Details are in the [control mapping](../02-control-mapping/).
+Details are in the [control mapping](../02-control-mapping/).

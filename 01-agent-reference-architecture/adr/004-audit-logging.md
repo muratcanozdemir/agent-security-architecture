@@ -6,17 +6,26 @@ Status: Proposed
 Investigations and GxP review need to show who did what, when and why it was allowed.
 
 ## Decision
-CloudTrail, Bedrock invocation logs, AgentCore logs in CloudWatch and the approval workflow are delivered to S3 with Object Lock in a separate log archive account, queried with Athena. The records cover: time, agent and version, user, model and version, tool and parameters, policy version, decision, approver. Prompts and responses are stored separately with tighter access and shorter retention, linked by task ID. Agents cannot write to or read the log directly.
+CloudTrail, Bedrock invocation logs, AgentCore Observability traces and the approval workflow are delivered to S3 with Object Lock in a separate log archive account, replicated to a second EU Region, and queried with Athena. One task ID runs through every call. Agents cannot write to or read the archive directly.
+
+Each record holds: time, agent and release version, user, model and version, tool and parameters, policy version, decision, approver.
+
+| Record | Retention |
+|---|---|
+| Decision and action records | 7 years |
+| Full prompts and responses, stored apart with tighter access | 90 days |
+| Anything linked to a GxP record | As long as that record |
+
+Object Lock runs in governance mode during the pilot. It moves to compliance mode when the quality and privacy owners sign the retention table, before any GxP use.
 
 ## Alternatives
 - **CloudTrail Lake:** closed to new customers.
 - **Application logs per agent:** incomplete and editable by the system being audited.
-- **Keep full content forever:** easier investigation, higher privacy and breach exposure.
+- **Keep full content forever:** more privacy and breach exposure than it is worth.
 
 ## Consequences
-- Correlating records from several services needs a task ID passed through every call.
-- Verify during build that policy decisions appear in the logs in enough detail.
-- Object Lock in compliance mode cannot be shortened, so settle retention before enabling it.
-- Retention must be set per record type with quality and privacy owners.
+- Every service and tool must pass the task ID on.
+- The pilot's exit test reconstructs one action from the archive alone, including the policy decision.
+- Compliance mode cannot be shortened.
 - If the log is unavailable, changing actions stop.
 - The log explains decisions; it cannot make model output reproducible.

@@ -1,4 +1,4 @@
-# ADR-001: All model traffic goes through one gateway
+# ADR-001: Amazon Bedrock is the only model access point
 
 Status: Proposed
 
@@ -6,15 +6,23 @@ Status: Proposed
 Teams could call model providers directly. That spreads provider keys and leaves no single place to filter data, log calls or set limits.
 
 ## Decision
-Amazon Bedrock is the single model access point; no separate gateway is run. Agents reach it through a VPC endpoint. IAM limits each role to approved models and, with the `bedrock:GuardrailIdentifier` condition key, denies calls that skip the required guardrail. Data classes are separated by giving them different roles. Model invocation logging is turned on (it is off by default). EU inference profiles keep inference in Europe. No provider API keys exist.
+Agents call Amazon Bedrock through a VPC endpoint. We run no model gateway.
+
+- **Floor:** one guardrail, enforced on every model call through an [AWS Organizations Bedrock policy](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html). No team can switch it off.
+- **Per data class:** separate IAM roles, limited to approved models and to the required guardrail with the `bedrock:GuardrailIdentifier` condition key.
+- **No keys:** a service control policy denies Bedrock API keys. Agents use role credentials only.
+- **Residency:** EU inference profiles only.
+- **Cost:** one application inference profile per agent, tagged with its owner.
+- **Logging:** model invocation logging on. It is off by default.
 
 ## Alternatives
-- **AgentCore Gateway inference targets:** puts model calls behind the same gateway and policy engine as tools, with fallback routing. The strongest alternative; compare before building.
-- **Self-hosted gateway (for example LiteLLM):** needed if non-Bedrock providers are required; another critical service to run.
-- **Direct provider SDKs:** fastest to start; controls must be repeated in every agent.
-- **Shared library:** consistent, but the agent can bypass it and still holds the key.
+- **AgentCore Gateway inference targets:** one front door for models and tools. It adds a hop and a dependency to every model call, and IAM and Organizations already give us the controls. We adopt it on the day a non-Bedrock provider is approved, not before.
+- **Self-hosted gateway (for example LiteLLM):** another critical service to patch, scale and defend. Rejected.
+- **Direct provider SDKs:** every agent holds a key and repeats the controls. Rejected.
+- **Shared library:** the agent can bypass it and still holds the key. Rejected.
 
 ## Consequences
-- No gateway to operate; model choice is limited to Bedrock.
-- Data-class separation is coarse: it follows roles, not the content of each request.
-- Invocation logs hold full prompts and need the same protection as the data.
+- No gateway to operate. Model choice is limited to Bedrock.
+- Data-class separation follows roles, not the content of each request.
+- The enforced guardrail cannot include automated reasoning checks.
+- Invocation logs hold full prompts and get the same protection as the data.
