@@ -7,6 +7,7 @@ A small security team cannot operate many platforms.
 
 ## Decision
 Use AWS managed services wherever they cover the need. Run one open source tool:
+
 - **Prowler** (Apache 2.0): NIS2 and EU GMP Annex 11 checks, for which AWS Config has no managed conformance pack.
 
 The risk register and manual evidence live in version control, where changes are already reviewed and dated. No GRC platform until a certification audit needs one.

@@ -26,7 +26,7 @@ AWS managed services first, in `eu-central-1`; see [ADR-006](adr/006-managed-fir
 ```mermaid
 flowchart TB
   U[User] --> IdP[Identity provider]
-  U --> M[C10 application layer: marks AI output]
+  U --> M[C10 application layer: marks and filters output]
   M <--> R
   subgraph Z1["Agent zone: untrusted#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;"]
     R[C1 AgentCore Runtime]
@@ -69,7 +69,7 @@ flowchart TB
 | C7 | Audit log and traces | CloudTrail, Bedrock invocation logs, AgentCore Observability, S3 Object Lock in a separate account | [ADR-004](adr/004-audit-logging.md) |
 | C8 | Inventory and quarantine | AWS Agent Registry | [ADR-005](adr/005-isolation-and-gxp.md) |
 | C9 | Release pipeline and evaluations | Infrastructure as code, AgentCore Evaluations | [ADR-008](adr/008-release-and-limits.md) |
-| C10 | AI output marking | Provenance fields stamped outside the agent on every answer and draft | [ADR-008](adr/008-release-and-limits.md) |
+| C10 | AI output marking and safe rendering | Outside the agent: provenance fields on every answer and draft; no remote images or unapproved links | [ADR-008](adr/008-release-and-limits.md) |
 
 ## Trust assumptions
 The agent runtime is untrusted. Model output and retrieved content are untrusted input. Controls sit outside the agent, where a prompt cannot change them.
@@ -84,7 +84,8 @@ The agent runtime is untrusted. Model output and retrieved content are untrusted
 | T4 | Malicious or changed tool | C4, C9 | A trusted tool compromised upstream |
 | T5 | Action cannot be reconstructed | C7 | Model behaviour is not reproducible |
 | T6 | Gateway or Region outage stops agents | Multi-AZ managed services, manual process | Agents are unavailable until the Region recovers |
-| T7 | A prompt makes a tool fetch the runtime's role credentials ([AgentCorruption](https://labs.zenity.io/post/agentcorruption-how-a-single-prompt-collapsed-the-entire-cloud-security-model), October 2026) | Custom least-privilege role per agent with a permissions boundary, IMDSv2, no internet egress | Whatever that one role can reach |
+| T7 | A prompt makes a tool fetch the runtime's role credentials ([AgentCorruption](https://labs.zenity.io/post/agentcorruption-how-a-single-prompt-collapsed-the-entire-cloud-security-model), October 2026) | Custom least-privilege role per agent with a permissions boundary, usable only from the agent VPC; IMDSv2; endpoint policies; no internet egress | Whatever that one role can reach from inside the VPC |
+| T8 | Injected text makes the model emit a link or image address that carries data out when the screen renders it | C10 | A user copies an address and opens it |
 
 ## Well-Architected position
 

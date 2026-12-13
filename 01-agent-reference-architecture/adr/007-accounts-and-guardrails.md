@@ -9,6 +9,7 @@ Controls that a workload team can edit are not a boundary. The Well-Architected 
 AWS Organizations with these accounts: log archive, security tooling, and agents in three separate accounts for development, production and GxP. Nothing runs in the management account. People sign in through IAM Identity Center, federated with the company identity provider.
 
 Organisation policies deny:
+
 - Regions outside the EU, allowing for the EU inference profile destinations and global services.
 - Bedrock API keys.
 - Turning off CloudTrail, AWS Config or GuardDuty, or changing the log archive.

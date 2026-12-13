@@ -18,6 +18,7 @@ The IAM agent and workload identity preview (SPIFFE based) is turned on where of
 
 ## Consequences
 - The runtime binds each session to its user.
+- Approved writes are the exception to delegation: they run after the token may have expired, under the rules in [ADR-003](003-tool-access.md).
 - Actions are attributable and access follows joiner, mover and leaver processes.
 - A system that cannot accept delegated tokens gets an adapter at the tool gateway, or no agent.
 - There are no unattended agents in this roadmap.
